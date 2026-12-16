@@ -23,6 +23,38 @@ describe('controller', () => {
     expect(data).toEqual([1, 2, 3])
   })
 
+  it('draws frozen object rows and keeps the original rows after sorting', () => {
+    const first = Object.freeze({ label: 'First', value: 1 })
+    const second = Object.freeze({ label: 'Second', value: 2 })
+    const data = Object.freeze([first, second])
+    const chart = acquireChart({
+      data: { datasets: [{ data, key: 'value' }] },
+      type: 'treemap',
+    })
+
+    expect(chart.getDatasetMeta(0).data).toHaveLength(2)
+    expect(nodes(chart).map((node) => node.v)).toEqual([2, 1])
+    expect(nodes(chart)[0]._data).toBe(second)
+    expect(nodes(chart)[1]._data).toBe(first)
+  })
+
+  it('leaves caller-owned properties and row order alone on update', () => {
+    const first = { _idx: 'first', value: 1 }
+    const second = { value: 2 }
+    const data = [first, second]
+    const chart = acquireChart({
+      data: { datasets: [{ data, key: 'value' }] },
+      type: 'treemap',
+    })
+
+    first.value = 3
+    chart.update()
+
+    expect(data).toEqual([{ _idx: 'first', value: 3 }, { value: 2 }])
+    expect(nodes(chart)[0]._data).toBe(first)
+    expect(nodes(chart)[1]._data).toBe(second)
+  })
+
   it('keeps the same node objects when nothing has changed', () => {
     const chart = acquireChart({
       data: { datasets: [{ data: [1, 2, 3] }] },

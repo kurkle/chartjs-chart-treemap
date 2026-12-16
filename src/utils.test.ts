@@ -2,7 +2,6 @@ import {
   flatten,
   flattenTree,
   group,
-  index,
   normalizeTreeToArray,
   requireVersion,
   sort,
@@ -102,30 +101,6 @@ describe('utils', () => {
 
     it('should return empty array when no group can be resolved', () => {
       expect(group([{ v: 1 }], 'folder', ['v'], 'leaf')).toEqual([])
-    })
-  })
-
-  describe('index', () => {
-    it('should return key for empty data', () => {
-      expect(index([], 'value')).toBe('value')
-    })
-
-    it('should add indexes to object values', () => {
-      const values: Array<{ _idx?: number; value: number }> = [{ value: 2 }, { value: 4 }]
-      expect(index(values, 'value')).toBe('value')
-      expect(values).toEqual([
-        { _idx: 0, value: 2 },
-        { _idx: 1, value: 4 },
-      ])
-    })
-
-    it('should normalize primitive values', () => {
-      const values: Array<number | { _idx: number; v: number }> = [2, 4]
-      expect(index(values, 'value')).toBe('v')
-      expect(values).toEqual([
-        { _idx: 0, v: 2 },
-        { _idx: 1, v: 4 },
-      ])
     })
   })
 

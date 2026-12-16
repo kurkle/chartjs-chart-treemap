@@ -1,6 +1,8 @@
+import { isObject } from 'chart.js/helpers'
+
 import Rect from './rect.js'
 import StatArray from './statArray.js'
-import { index, sort, sum } from './utils.js'
+import { sort, sum } from './utils.js'
 
 /**
  * Where the layout weight lives when `valueScale` is not linear. Non-enumerable
@@ -30,12 +32,12 @@ function compareAspectRatio(oldStat: any, newStat: any, args: any[]) {
  * the controller know how many elements it needs before the chart area is known.
  */
 export function toNodes(values: any[], keys: string[], grp?: string, lvl?: number) {
-  const items = values ? values.slice() : []
-  const key = index(items, keys[0])
+  const items = values || []
+  const key = isObject(items[0]) ? keys[0] : undefined
 
   return items.map((item: any) => {
     const node: any = {
-      _data: values[item._idx],
+      _data: item,
       v: key ? +item[key] : +item,
       vs: undefined,
     }

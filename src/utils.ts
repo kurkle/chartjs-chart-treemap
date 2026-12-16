@@ -205,27 +205,6 @@ export function group(
   return ret
 }
 
-export function index(values: any[], key: string) {
-  let n = values.length
-  let i: number
-
-  if (!n) {
-    return key
-  }
-
-  const obj = isObject(values[0])
-  key = obj ? key : 'v'
-
-  for (i = 0, n = values.length; i < n; ++i) {
-    if (obj) {
-      values[i]._idx = i
-    } else {
-      values[i] = { _idx: i, v: values[i] }
-    }
-  }
-  return key
-}
-
 export function sort(values: any[], key?: string) {
   if (key) {
     values.sort((a, b) => +b[key] - +a[key])

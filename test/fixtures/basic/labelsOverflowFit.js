@@ -3,9 +3,11 @@
 // The real glyph rasterization differs between platforms; the differing
 // pixels are all glyph edges. Against the reference image pixelmatch 8 counts
 // 904px (0.69%) in Chromium and 883px (0.67%) in Firefox on macOS, and 1018px
-// (0.78%) in Chromium on Linux CI.
+// (0.78%) in Chromium on Linux CI. On Linux the Firefox of Playwright 1.66
+// (162) counts 1698px (1.30%), where that of Playwright 1.65 (159) counts
+// 927px (0.71%).
 export default {
-  tolerance: 0.01,
+  tolerance: 0.015,
   config: {
     type: 'treemap',
     data: {

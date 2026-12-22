@@ -44,16 +44,12 @@ export type TreemapOthers = {
 }
 
 export type TreemapValueScale<DType = AnyObject> =
-  | 'linear'
-  | 'log'
-  | 'sqrt'
-  | ((value: number, item: DType) => number)
+  'linear' | 'log' | 'sqrt' | ((value: number, item: DType) => number)
 
 export type TreemapDisplayMode = 'containerBoxes' | 'headerBoxes'
 
 export type TreemapBorderWidth =
-  | number
-  | Partial<Record<'bottom' | 'left' | 'right' | 'top', number>>
+  number | Partial<Record<'bottom' | 'left' | 'right' | 'top', number>>
 
 export type TreemapBorderRadius = Required<BorderRadius>
 

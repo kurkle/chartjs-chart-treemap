@@ -39,13 +39,13 @@ jobs:
       - name: Install dependencies
         run: npm clean-install --ignore-scripts
 
-      - name: Build
-        run: npm run build
-
       - name: Compressed size
         uses: preactjs/compressed-size-action@v3
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
           pattern: "./dist/*.{js,cjs}"
           build-script: npm run build
-          install-script: npm ci --ignore-scripts
+          # The action runs this for the pull request and again for the base, on the same
+          # checkout. `npm install` only applies the lockfile differences to the existing
+          # node_modules, where `npm ci` would reinstall everything.
+          install-script: npm install --ignore-scripts --no-audit --no-fund

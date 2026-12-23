@@ -45,6 +45,7 @@ jobs:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
           pattern: "./dist/*.{js,cjs}"
           build-script: npm run build
+          clean-script: rm -rf dist
           # The action runs this for the pull request and again for the base, on the same
           # checkout. `npm install` only applies the lockfile differences to the existing
           # node_modules, where `npm ci` would reinstall everything.

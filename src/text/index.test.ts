@@ -22,7 +22,8 @@ function createCtx() {
   const ctx: any = {
     beginPath: () => calls.push(['beginPath']),
     clip: () => calls.push(['clip']),
-    fillText: (text: string, x: number, y: number) => calls.push(['fillText', text, x, y]),
+    fillText: (text: string, x: number, y: number) =>
+      calls.push(['fillText', text, x, y, ctx.font]),
     lineTo: (x: number, y: number) => calls.push(['lineTo', x, y]),
     // 10px per character at the default 12px font, and proportional below that,
     // so a test can tell whether shrinking the font actually re-measured.
@@ -190,6 +191,8 @@ describe('text', () => {
       )
 
       expect(calls).toContainEqual(expect.arrayContaining(['fillText', 'this label is too long']))
+      const drawn = calls.find((call) => call[0] === 'fillText')
+      expect(fontSize(drawn?.[4] as string)).toBeLessThan(12)
     })
 
     it('draws static label formatter values', () => {

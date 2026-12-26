@@ -44,7 +44,8 @@ jobs:
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
           pattern: "./dist/*.{js,cjs}"
-          build-script: npm run build
+          # Rollup writes all JavaScript files matched by the pattern above.
+          build-script: npx --no-install rollup -c
           clean-script: rm -rf dist
           # The action runs this for the pull request and again for the base, on the same
           # checkout. `npm install` only applies the lockfile differences to the existing

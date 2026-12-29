@@ -33,8 +33,8 @@ export default class Rect {
   unsorted: boolean
   x: number
   y: number
-  _ix: number
-  _iy: number
+  _ix = 0
+  _iy = 0
   w: number
   h: number
 
@@ -44,8 +44,6 @@ export default class Rect {
     this.unsorted = !!r.unsorted
     this.x = r.x || r.left || 0
     this.y = r.y || r.top || 0
-    this._ix = 0
-    this._iy = 0
     this.w = r.w || r.width || r.right - r.left
     this.h = r.h || r.height || r.bottom - r.top
   }

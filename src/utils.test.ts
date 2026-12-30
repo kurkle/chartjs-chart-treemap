@@ -1,6 +1,7 @@
 import {
   flatten,
   flattenTree,
+  getGroupKey,
   group,
   index,
   normalizeTreeToArray,
@@ -14,6 +15,22 @@ describe('utils', () => {
     it('should flatten array', () => {
       const a = [1, [2, 3, [4, 5, 6]], 7, [8, 9]]
       expect(flatten(a)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9])
+    })
+  })
+
+  describe('getGroupKey', () => {
+    it('should convert a value to a string key', () => {
+      expect([0, 'folder', undefined, null].map((v) => getGroupKey(v))).toEqual([
+        '0',
+        'folder',
+        'undefined',
+        'null',
+      ])
+    })
+
+    it('should return "undefined" when called without an argument', () => {
+      // Only JavaScript callers can omit the argument.
+      expect((getGroupKey as () => string)()).toBe('undefined')
     })
   })
 
